@@ -11,3 +11,7 @@ java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 processResources {
     from(zipTree('ChickenRuestung.zip')) { into 'resourcepacks/chicken' }
 }
+
+processResources {
+    from(zipTree('ChickenMesser.zip')) { into 'resourcepacks/knife' }
+}

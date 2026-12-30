@@ -33,8 +33,12 @@ public class ChickenClient implements ClientModInitializer {
         },
         new BlockEsp(),
         new Module("ChickenArmor", "Style") {
-            public void onEnable() { pack(true); }
-            public void onDisable() { pack(false); }
+            public void onEnable() { pack("chicken", true); }
+            public void onDisable() { pack("chicken", false); }
+        },
+        new Module("Butterfly", "Style") {
+            public void onEnable() { pack("knife", true); }
+            public void onDisable() { pack("knife", false); }
         },
         new Module("Keystrokes", "HUD") {},
         new Module("ArmorHUD", "HUD") {},
@@ -76,15 +80,20 @@ public class ChickenClient implements ClientModInitializer {
         ctx.drawCenteredString(Module.mc.font, label, x + w / 2, y + 6, 0xFFFFFFFF);
     }
 
-    private static void pack(boolean on) {
+    private static void pack(String name, boolean on) {
         var mc = Module.mc;
         var repo = mc.getResourcePackRepository();
-        if (on) repo.addPack("chickenclient:chicken"); else repo.removePack("chickenclient:chicken");
+        if (on) repo.addPack("chickenclient:" + name); else repo.removePack("chickenclient:" + name);
         mc.options.updateResourcePacks(repo);
     }
 
     @Override
     public void onInitializeClient() {
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(
+            Identifier.fromNamespaceAndPath("chickenclient", "knife"),
+            net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("chickenclient").orElseThrow(),
+            net.minecraft.network.chat.Component.literal("Butterfly Stick"),
+            net.fabricmc.fabric.api.resource.ResourcePackActivationType.NORMAL);
         net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(
             Identifier.fromNamespaceAndPath("chickenclient", "chicken"),
             net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("chickenclient").orElseThrow(),
