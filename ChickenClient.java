@@ -13,7 +13,7 @@ import java.util.List;
 
 public class ChickenClient implements ClientModInitializer {
     public static final List<Module> MODULES = List.of(
-        new Module("AutoSprint", "Movement") {
+        new Module("AutoSprint", "Utility") {
             public void onTick() {
                 if (mc.options.keyUp.isDown() && !mc.player.isShiftKeyDown()) mc.player.setSprinting(true);
             }
@@ -32,6 +32,7 @@ public class ChickenClient implements ClientModInitializer {
             public void onDisable() { mc.options.fov().set(oldFov); }
         },
         new BlockEsp(),
+        new SellMacro(),
         new Module("ChickenArmor", "Style") {
             public void onEnable() { pack("chicken", true); }
             public void onDisable() { pack("chicken", false); }

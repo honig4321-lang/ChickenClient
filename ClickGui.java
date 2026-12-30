@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public class ClickGui extends Screen {
-    private static final String[] CATEGORIES = {"Movement", "Render", "HUD", "Style"};
+    private static final String[] CATEGORIES = {"Utility", "Render", "HUD", "Style"};
     private static final int W = 100, H = 18, GAP = 10, TOP = 40;
 
     public ClickGui() { super(Component.literal("ChickenClient")); }

@@ -34,7 +34,7 @@ public class Config {
         if (!loaded) return;
         List<String> lines = new ArrayList<>(List.of("saved"));
         for (Module m : ChickenClient.MODULES)
-            if (m.enabled && !m.name.equals("Zoom")) lines.add("module=" + m.name);
+            if (m.enabled && !m.name.equals("Zoom") && !m.name.equals("SellMacro")) lines.add("module=" + m.name);
         BlockEsp.SELECTED.forEach(b -> lines.add("block=" + BuiltInRegistries.BLOCK.getKey(b)));
         try { Files.write(FILE, lines); } catch (IOException e) { e.printStackTrace(); }
     }
