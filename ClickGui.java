@@ -44,6 +44,9 @@ public class ClickGui extends Screen {
             for (Module m : ChickenClient.MODULES) {
                 if (!m.category.equals(cat)) continue;
                 if (button == 0 && mx >= x && mx < x + W && my >= y && my < y + H) { m.toggle(); return true; }
+                if (button == 1 && m instanceof BlockEsp && mx >= x && mx < x + W && my >= y && my < y + H) {
+                    minecraft.setScreen(new BlockSelect()); return true;
+                }
                 y += H;
             }
             x += W + GAP;
@@ -53,7 +56,7 @@ public class ClickGui extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.key() == GLFW.GLFW_KEY_RIGHT_SHIFT) { onClose(); return true; }
+        if (event.key() == GLFW.GLFW_KEY_APOSTROPHE) { onClose(); return true; }
         return super.keyPressed(event);
     }
 

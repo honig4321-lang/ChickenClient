@@ -31,6 +31,7 @@ public class ChickenClient implements ClientModInitializer {
             public void onEnable() { oldFov = mc.options.fov().get(); mc.options.fov().set(30); }
             public void onDisable() { mc.options.fov().set(oldFov); }
         },
+        new BlockEsp(),
         new Module("Coords", "HUD") {
             public String hud() {
                 return String.format("XYZ: %.1f / %.1f / %.1f", mc.player.getX(), mc.player.getY(), mc.player.getZ());
@@ -51,7 +52,7 @@ public class ChickenClient implements ClientModInitializer {
     public void onInitializeClient() {
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("chickenclient", "main"));
         KeyMapping menu = KeyBindingHelper.registerKeyBinding(
-            new KeyMapping("ChickenClient Menu", GLFW.GLFW_KEY_RIGHT_SHIFT, category));
+            new KeyMapping("ChickenClient Menu", GLFW.GLFW_KEY_APOSTROPHE, category));
 
         String[] names = {"Coords", "Direction", "FPS", "WorldTime"};
         KeyMapping[] keys = new KeyMapping[names.length];
