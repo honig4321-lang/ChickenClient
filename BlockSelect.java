@@ -36,7 +36,7 @@ public class BlockSelect extends Screen {
     }
 
     private static void toggle(String name) {
-        block(name).ifPresent(b -> { if (!BlockEsp.SELECTED.remove(b)) BlockEsp.SELECTED.add(b); });
+        block(name).ifPresent(b -> { if (!BlockEsp.SELECTED.remove(b)) BlockEsp.SELECTED.add(b); Config.save(); });
     }
 
     @Override

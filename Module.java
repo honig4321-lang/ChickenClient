@@ -12,6 +12,7 @@ public abstract class Module {
     public void toggle() {
         enabled = !enabled;
         if (enabled) onEnable(); else onDisable();
+        Config.save();
     }
     public void onEnable() {}
     public void onDisable() {}

@@ -32,6 +32,25 @@ public class ChickenClient implements ClientModInitializer {
             public void onDisable() { mc.options.fov().set(oldFov); }
         },
         new BlockEsp(),
+        new Module("Keystrokes", "HUD") {},
+        new Module("ArmorHUD", "HUD") {},
+        new Module("Ping", "HUD") {
+            public String hud() {
+                var info = mc.getConnection().getPlayerInfo(mc.player.getUUID());
+                return "Ping: " + (info == null ? "?" : info.getLatency() + " ms");
+            }
+        },
+        new Module("Speed", "HUD") {
+            public String hud() {
+                double dx = mc.player.getX() - mc.player.xOld, dz = mc.player.getZ() - mc.player.zOld;
+                return String.format("Speed: %.1f Bloecke/s", Math.sqrt(dx * dx + dz * dz) * 20);
+            }
+        },
+        new Module("Uhr", "HUD") {
+            public String hud() {
+                return java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
+            }
+        },
         new Module("Coords", "HUD") {
             public String hud() {
                 return String.format("XYZ: %.1f / %.1f / %.1f", mc.player.getX(), mc.player.getY(), mc.player.getZ());
@@ -48,6 +67,11 @@ public class ChickenClient implements ClientModInitializer {
         }
     );
 
+    private static void key(net.minecraft.client.gui.GuiGraphics ctx, int x, int y, int w, String label, KeyMapping k) {
+        ctx.fill(x, y, x + w, y + 20, k.isDown() ? 0xD0FFC83D : 0x90000000);
+        ctx.drawCenteredString(Module.mc.font, label, x + w / 2, y + 6, 0xFFFFFFFF);
+    }
+
     @Override
     public void onInitializeClient() {
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("chickenclient", "main"));
@@ -62,6 +86,7 @@ public class ChickenClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (menu.consumeClick()) mc.setScreen(new ClickGui());
             if (mc.player == null) return;
+            Config.load();
             for (int i = 0; i < keys.length; i++) {
                 while (keys[i].consumeClick()) {
                     for (Module m : MODULES) if (m.name.equals(names[i])) m.toggle();
@@ -77,6 +102,32 @@ public class ChickenClient implements ClientModInitializer {
             ctx.drawString(mc.font, "ChickenClient", 4, y, 0xFFFFC83D);
             for (Module m : MODULES) {
                 if (!m.enabled) continue;
+                if (m.name.equals("ArmorHUD")) {
+                    int ax = ctx.guiWidth() - 20, ay = ctx.guiHeight() - 90;
+                    for (var slot : new net.minecraft.world.entity.EquipmentSlot[] {
+                            net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                            net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET}) {
+                        var stack = mc.player.getItemBySlot(slot);
+                        if (!stack.isEmpty()) {
+                            ctx.renderItem(stack, ax, ay);
+                            ctx.renderItemDecorations(mc.font, stack, ax, ay);
+                        }
+                        ay += 18;
+                    }
+                    continue;
+                }
+                if (m.name.equals("Keystrokes")) {
+                    var o = mc.options;
+                    int x = ctx.guiWidth() - 70;
+                    key(ctx, x + 22, 4, 20, "W", o.keyUp);
+                    key(ctx, x, 26, 20, "A", o.keyLeft);
+                    key(ctx, x + 22, 26, 20, "S", o.keyDown);
+                    key(ctx, x + 44, 26, 20, "D", o.keyRight);
+                    key(ctx, x, 48, 31, "LMB", o.keyAttack);
+                    key(ctx, x + 33, 48, 31, "RMB", o.keyUse);
+                    key(ctx, x, 70, 64, "SPACE", o.keyJump);
+                    continue;
+                }
                 ctx.drawString(mc.font, m.hud(), 4, y += 11, 0xFFFFFFFF);
             }
         });
