@@ -43,6 +43,7 @@ public class ChickenClient implements ClientModInitializer {
         },
         new Module("Keystrokes", "HUD") {},
         new Module("ArmorHUD", "HUD") {},
+        new Module("InventoryHUD", "HUD") {},
         new Module("Ping", "HUD") {
             public String hud() {
                 var info = mc.getConnection().getPlayerInfo(mc.player.getUUID());
@@ -128,6 +129,10 @@ public class ChickenClient implements ClientModInitializer {
             ctx.drawString(mc.font, "ChickenClient", 4, y, 0xFFFFC83D);
             for (Module m : MODULES) {
                 if (!m.enabled) continue;
+                if (m.name.equals("InventoryHUD")) {
+                    if (!(mc.screen instanceof HudEdit)) InventoryHud.draw(ctx);
+                    continue;
+                }
                 if (m.name.equals("ArmorHUD")) {
                     int ax = ctx.guiWidth() - 20, ay = ctx.guiHeight() - 90;
                     for (var slot : new net.minecraft.world.entity.EquipmentSlot[] {

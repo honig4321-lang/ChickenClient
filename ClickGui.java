@@ -44,6 +44,9 @@ public class ClickGui extends Screen {
             for (Module m : ChickenClient.MODULES) {
                 if (!m.category.equals(cat)) continue;
                 if (button == 0 && mx >= x && mx < x + W && my >= y && my < y + H) { m.toggle(); return true; }
+                if (button == 1 && m.name.equals("InventoryHUD") && mx >= x && mx < x + W && my >= y && my < y + H) {
+                    minecraft.setScreen(new HudEdit()); return true;
+                }
                 if (button == 1 && m instanceof BlockEsp && mx >= x && mx < x + W && my >= y && my < y + H) {
                     minecraft.setScreen(new BlockSelect()); return true;
                 }

@@ -18,6 +18,13 @@ public class Config {
                 List<String> lines = Files.readAllLines(FILE);
                 if (lines.contains("saved")) BlockEsp.SELECTED.clear();
                 for (String line : lines) {
+                    if (line.startsWith("inv=")) {
+                        String[] v = line.substring(4).split(",");
+                        InventoryHud.x = Integer.parseInt(v[0]);
+                        InventoryHud.y = Integer.parseInt(v[1]);
+                        InventoryHud.scale = Float.parseFloat(v[2]);
+                        InventoryHud.alpha = Float.parseFloat(v[3]);
+                    }
                     if (line.startsWith("block=")) {
                         Identifier id = Identifier.tryParse(line.substring(6));
                         if (id != null) BuiltInRegistries.BLOCK.getOptional(id).ifPresent(BlockEsp.SELECTED::add);
@@ -36,6 +43,7 @@ public class Config {
         for (Module m : ChickenClient.MODULES)
             if (m.enabled && !m.name.equals("Zoom") && !m.name.equals("SellMacro")) lines.add("module=" + m.name);
         BlockEsp.SELECTED.forEach(b -> lines.add("block=" + BuiltInRegistries.BLOCK.getKey(b)));
+        lines.add("inv=" + InventoryHud.x + "," + InventoryHud.y + "," + InventoryHud.scale + "," + InventoryHud.alpha);
         try { Files.write(FILE, lines); } catch (IOException e) { e.printStackTrace(); }
     }
 }
