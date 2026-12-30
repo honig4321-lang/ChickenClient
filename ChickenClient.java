@@ -32,6 +32,10 @@ public class ChickenClient implements ClientModInitializer {
             public void onDisable() { mc.options.fov().set(oldFov); }
         },
         new BlockEsp(),
+        new Module("ChickenArmor", "Style") {
+            public void onEnable() { pack(true); }
+            public void onDisable() { pack(false); }
+        },
         new Module("Keystrokes", "HUD") {},
         new Module("ArmorHUD", "HUD") {},
         new Module("Ping", "HUD") {
@@ -72,8 +76,20 @@ public class ChickenClient implements ClientModInitializer {
         ctx.drawCenteredString(Module.mc.font, label, x + w / 2, y + 6, 0xFFFFFFFF);
     }
 
+    private static void pack(boolean on) {
+        var mc = Module.mc;
+        var repo = mc.getResourcePackRepository();
+        if (on) repo.addPack("chickenclient:chicken"); else repo.removePack("chickenclient:chicken");
+        mc.options.updateResourcePacks(repo);
+    }
+
     @Override
     public void onInitializeClient() {
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(
+            Identifier.fromNamespaceAndPath("chickenclient", "chicken"),
+            net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("chickenclient").orElseThrow(),
+            net.minecraft.network.chat.Component.literal("Chicken Ruestung"),
+            net.fabricmc.fabric.api.resource.ResourcePackActivationType.NORMAL);
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("chickenclient", "main"));
         KeyMapping menu = KeyBindingHelper.registerKeyBinding(
             new KeyMapping("ChickenClient Menu", GLFW.GLFW_KEY_APOSTROPHE, category));
